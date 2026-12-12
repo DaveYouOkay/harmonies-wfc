@@ -79,7 +79,7 @@ pub fn setup_cloud_assets(
     let cloud_mesh = meshes.add(Rectangle::new(1.0, 0.6));
 
     let cloud_assets = CloudAssets {
-        cloud_texture: asset_server.load("textures/clouds/cloud.png"),
+        cloud_texture: asset_server.load("textures/clouds/cloud.webp"),
         cloud_mesh,
     };
 

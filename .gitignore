@@ -14,9 +14,7 @@ dxcompiler.dll
 dxil.dll
 
 # Cargo
-Cargo.lock
 .cargo/config
-.cargo/config.toml
 
 # Bevy Assets
 assets/**/*.meta
@@ -34,3 +32,6 @@ assets/scenes/load_scene_example-new.scn.ron
 **/screenshot-*.png
 
 .idea
+
+# Web build output (web/build.sh)
+/dist/

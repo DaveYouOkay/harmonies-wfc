@@ -4,6 +4,16 @@
     render::render_resource::{TextureViewDescriptor, TextureViewDimension},
 };
 
+#[cfg(not(target_arch = "wasm32"))]
+fn camera_start() -> Transform {
+    Transform::from_xyz(0.0, 7., 14.0).looking_at(Vec3::new(0., 1., 0.), Vec3::Y)
+}
+// The web island is small: start above it, looking at the whole thing.
+#[cfg(target_arch = "wasm32")]
+fn camera_start() -> Transform {
+    Transform::from_xyz(0.0, 38., 62.0).looking_at(Vec3::new(0., 0., 4.), Vec3::Y)
+}
+
 #[derive(Resource)]
 pub struct SkyboxImage {
     is_loaded: bool,
@@ -11,11 +21,11 @@ pub struct SkyboxImage {
 }
 
 pub fn setup_camera(mut commands: Commands, asset_server: Res<AssetServer>) {
-    let skybox_handle = asset_server.load("images/skybox.png");
+    let skybox_handle = asset_server.load("images/skybox.webp");
 
     commands.spawn((
         Camera3d::default(),
-        Transform::from_xyz(0.0, 7., 14.0).looking_at(Vec3::new(0., 1., 0.), Vec3::Y),
+        camera_start(),
     ));
 
     commands.insert_resource(SkyboxImage {

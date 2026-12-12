@@ -1,5 +1,9 @@
 // Taille par défaut de la grille hexagonale
+#[cfg(not(target_arch = "wasm32"))]
 pub const DEFAULT_GRID_SIZE: i32 = 100;
+// The browser solves on the main thread and draws with WebGL2: a smaller island.
+#[cfg(target_arch = "wasm32")]
+pub const DEFAULT_GRID_SIZE: i32 = 18;
 
 // Hauteur maximale des tuiles
 pub const MAX_HEIGHT: u8 = 3;

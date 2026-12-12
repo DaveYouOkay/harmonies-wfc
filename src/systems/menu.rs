@@ -22,7 +22,7 @@ pub enum GameState {
 }
 
 pub fn setup_main_menu(mut commands: Commands, asset_server: Res<AssetServer>) {
-    let bg_handle = asset_server.load("images/bg.png");
+    let bg_handle = asset_server.load("images/bg.webp");
     let font_handle = asset_server.load("fonts/CherryBombOne-Regular.ttf");
 
     let button_node = Node {
@@ -94,9 +94,15 @@ pub fn setup_main_menu(mut commands: Commands, asset_server: Res<AssetServer>) {
                     ));
                 });
 
-            // Quit Button
+            // Quit Button (hidden on the web: a page can't close its tab, the app would just freeze)
+            #[allow(unused_mut)]
+            let mut quit_node = button_node.clone();
+            #[cfg(target_arch = "wasm32")]
+            {
+                quit_node.display = Display::None;
+            }
             parent
-                .spawn((Button, button_node.clone(), QuitButton, MainMenuUI))
+                .spawn((Button, quit_node, QuitButton, MainMenuUI))
                 .with_children(|parent| {
                     parent.spawn((
                         Text::new("Quit"),

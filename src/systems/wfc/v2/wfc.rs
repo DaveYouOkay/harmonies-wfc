@@ -94,7 +94,7 @@ pub fn setup_wfc_task_when_ready(
         let mut controller = WfcController::from_hexes(hex_vec.clone());
 
         let mut steps = 0;
-        let start_time = std::time::Instant::now();
+        let start_time = bevy::platform::time::Instant::now();
         const UPDATE_EVERY_N_STEPS: usize = 10;
 
         loop {

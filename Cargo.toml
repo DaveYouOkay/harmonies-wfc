@@ -4,8 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-bevy = { version = "0.16", features = ["bevy_gltf", "trace"] }
-bevy_dylib = { version = "0.16.0-rc.4" }
+bevy = { version = "0.16", features = ["bevy_gltf", "webp"] }
 rand = "0.9.1"
 log = { version = "*", features = ["max_level_debug", "release_max_level_warn"] }
 bevy_egui = "0.34.1"
@@ -14,7 +13,12 @@ tracing = { version = "0.1", default-features = false, features = ["std"] }
 tracing-tracy = { version = "0.11.4", optional = true }
 tracy-client = { version = "0.18.0", optional = true }
 futures-lite = "2.6.0"
-bevy_spatial = "0.11.0"
+bevy_spatial = { version = "0.11.0", default-features = false, features = ["kdtree"] } # no rayon: threads aren't available on the web
+
+# Web build (david-bezin.fr): browser randomness, wasm-bindgen pinned to the CLI version.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.3", features = ["wasm_js"] }
+wasm-bindgen = "=0.2.130"
 
 [features]
 default = []
@@ -42,7 +46,9 @@ lto = "thin"
 inherits = "release"
 # Optimize with size in mind (also try "z", sometimes it is better).
 # Slightly slows compile times, great improvements to file size and runtime performance.
-opt-level = "s"
+opt-level = "z"
+panic = "abort"
+lto = "fat"
 # Strip all debugging information from the binary to slightly reduce file size.
 strip = "debuginfo"
 

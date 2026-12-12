@@ -12,11 +12,17 @@ impl Plugin for SetupPlugin {
             DefaultPlugins.set(WindowPlugin {
                 primary_window: Some(Window {
                     title: "Harmonies".into(),
+                    canvas: Some("#bevy".into()),
                     present_mode: PresentMode::AutoNoVsync,
                     fit_canvas_to_parent: true,
                     prevent_default_event_handling: false,
                     ..default()
                 }),
+                ..default()
+            })
+            // No .meta files are published: skip the 404 lookups on the web.
+            .set(AssetPlugin {
+                meta_check: bevy::asset::AssetMetaCheck::Never,
                 ..default()
             }),
             // LogDiagnosticsPlugin::default(),
